@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Time Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="site-card">
+    <h1>Time Tracking</h1>
+    <p>Select your role:</p>
+    <div class="button-row">
+    <a class="btn" href="{{ url_for('time_approval') }}">Manager</a>
+    <a class="btn" href="{{ url_for('submit_hours_employee') }}">Employee</a>
+    </div>
+</div>
+</body>
+</html>

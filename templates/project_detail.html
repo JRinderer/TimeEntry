@@ -1,0 +1,30 @@
+<!-- language: html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Project Detail</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="site-card">
+    <h1>Project: {{ project['name'] }}</h1>
+    <p>Manager: {{ project['manager_name'] or '—' }}</p>
+    <p>Total hours: {{ project['total_hours'] }}</p>
+
+    <h2>Assigned Employees</h2>
+    <ul class="employee-list">
+      {% if employees %}
+        {% for e in employees %}
+          <li>{{ e['name'] }} — {{ e['hours_week'] }}h/week</li>
+        {% endfor %}
+      {% else %}
+        <li>No assigned employees</li>
+      {% endif %}
+    </ul>
+
+    <p><a class="btn secondary" href="{{ url_for('submit_hours') }}">Approve hours</a> | <a href="{{ url_for('projects') }}">Back to projects</a></p>
+  </div>
+</body>
+</html>

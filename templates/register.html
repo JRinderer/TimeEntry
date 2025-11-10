@@ -1,0 +1,47 @@
+<!-- File: `register.html` -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Register</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 1rem; max-width: 640px; margin: auto; }
+    .flashes { color: #b00; list-style: none; padding: 0; }
+    form { margin-top: 1rem; }
+    label { display: block; margin: .5rem 0; }
+    input[type="text"], input[type="password"] { width: 100%; padding: .4rem; box-sizing: border-box; }
+    .actions { margin-top: .75rem; }
+    a { margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Register</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="{{ url_for('auth.register') }}">
+    <label for="username">Username
+      <input id="username" name="username" type="text" required autofocus />
+    </label>
+
+    <label for="password">Password
+      <input id="password" name="password" type="password" required />
+    </label>
+
+    <div class="actions">
+      <button type="submit">Register</button>
+      <a href="{{ url_for('auth.login') }}">Back to login</a>
+      <a href="{{ url_for('index') }}">Home</a>
+    </div>
+  </form>
+</body>
+</html>

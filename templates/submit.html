@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Submit Hours</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="site-card">
+    <h1>Submit Hours</h1>
+    <form method="post" id="hours-form">
+      <label>Employee:
+        <select name="employee_id" required>
+          {% for e in employees %}
+            <option value="{{ e['id'] }}">{{ e['name'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div id="approved-badge" class="meta" style="min-height:1.25rem;"></div>
+
+      <label>Project:
+        <select name="project_id" required>
+          {% for p in projects %}
+            <option value="{{ p['id'] }}">{{ p['name'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Hours (integer):
+        <input name="hours" id="hours-input" type="number" min="0" required />
+      </label>
+
+      <input type="hidden" name="action" id="action-input" value="approve" />
+
+      <button type="submit" id="approve-btn" name="approve" class="btn">Approve</button>
+      <button type="submit" id="reject-btn" name="reject" class="btn">Reject</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">Home</a></p>
+  </div>
+
+  <script>
+    const employees = {{ employees|tojson }};
+    function findEmployee(id){ return employees.find(e => e.id === id); }
+
+    function onEmployeeChange(){
+      const sel = document.querySelector('select[name="employee_id"]');
+      const empId = parseInt(sel.value, 10);
+      const emp = findEmployee(empId);
+      const hoursInput = document.getElementById('hours-input');
+      const badge = document.getElementById('approved-badge');
+      const approveBtn = document.getElementById('approve-btn');
+      const rejectBtn = document.getElementById('reject-btn');
+
+      if(emp){
+        hoursInput.value = emp.hours_week ?? 0;
+
+        // Normalize numeric / string values to number
+        const approvedVal = emp.hours_approved != null ? Number(emp.hours_approved) : null;
+
+        if(approvedVal === 1){
+          badge.textContent = 'Hours already approved';
+          badge.classList.add('notice');
+          approveBtn.disabled = true;
+          rejectBtn.disabled = false;
+        } else if (approvedVal === 0){
+          badge.textContent = 'Hours pending';
+          badge.classList.remove('notice');
+          approveBtn.disabled = false;
+          rejectBtn.disabled = false;
+        } else {
+          badge.textContent = '';
+          badge.classList.remove('notice');
+          approveBtn.disabled = false;
+          rejectBtn.disabled = false;
+        }
+      } else {
+        hoursInput.value = '';
+        badge.textContent = '';
+        approveBtn.disabled = false;
+        rejectBtn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      const sel = document.querySelector('select[name="employee_id"]');
+      sel.addEventListener('change', onEmployeeChange);
+      onEmployeeChange();
+
+      const actionInput = document.getElementById('action-input');
+      const approveBtn = document.getElementById('approve-btn');
+      const rejectBtn = document.getElementById('reject-btn');
+
+      approveBtn.addEventListener('click', function(){ actionInput.value = 'approve'; });
+      rejectBtn.addEventListener('click', function(){ actionInput.value = 'reject'; });
+    });
+  </script>
+</body>
+</html>

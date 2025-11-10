@@ -1,0 +1,27 @@
+<!-- File: ProjectEntry/templates/projects.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="site-card">
+    <h1>Projects</h1>
+    <ul class="project-list">
+      {% for p in projects %}
+        <li class="project-item">
+          <div>
+            <a href="{{ url_for('project_detail', project_id=p['id']) }}">{{ p['name'] }}</a>
+            <div class="project-meta">manager: {{ p['manager_name'] or '—' }}</div>
+          </div>
+          <div class="meta">total hours: {{ p['total_hours'] }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('index') }}">Home</a></p>
+  </div>
+</body>
+</html>
